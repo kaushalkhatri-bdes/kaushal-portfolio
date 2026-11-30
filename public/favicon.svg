@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#171720"/><text x="8" y="41" font-size="28" font-weight="900" font-family="Arial,sans-serif" fill="white">KK<tspan fill="#bda1ff">.</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#171720"/>
+  <g transform="translate(6.5339 42.2627) scale(0.029322 -0.029322)">
+    <path d="M478 0 272 307V0H50V708H272V410L475 708H726L482 369L742 0Z" transform="translate(0)" fill="white"/>
+    <path d="M478 0 272 307V0H50V708H272V410L475 708H726L482 369L742 0Z" transform="translate(700)" fill="white"/>
+    <path d="M32 101Q32 149 67.0 180.5Q102 212 160 212Q217 212 252.0 180.5Q287 149 287 101Q287 54 252.0 23.0Q217 -8 160 -8Q102 -8 67.0 23.0Q32 54 32 101Z" transform="translate(1400)" fill="#bda1ff"/>
+  </g>
+</svg>
