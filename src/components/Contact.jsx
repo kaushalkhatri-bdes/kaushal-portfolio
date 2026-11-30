@@ -2,7 +2,6 @@ import { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { CircleAlert, CircleCheck, LoaderCircle, Mail, Phone } from 'lucide-react';
 import { profile } from '../data/portfolio';
-import { createDraftUrl } from '../data/contact';
 import { Reveal, SectionTitle, Socials } from './Layout';
 
 const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
@@ -38,8 +37,8 @@ export default function Contact() {
     if (!form.reportValidity()) return;
 
     if (!emailJsReady) {
-      setStatus('draft');
-      window.location.href = createDraftUrl(new FormData(form));
+      console.error('EmailJS contact form is missing its service ID, template ID, or public key.');
+      setStatus('unavailable');
       return;
     }
 
@@ -49,7 +48,10 @@ export default function Contact() {
       await emailjs.sendForm(serviceId, templateId, form, { publicKey });
       form.reset();
       setStatus('success');
-    } catch {
+    } catch (error) {
+      const detail = error?.text ?? error?.message ?? String(error);
+      const status = error?.status ? ` (${error.status})` : '';
+      console.error(`EmailJS contact form submission failed${status}: ${detail}`, error);
       setStatus('error');
     } finally {
       pending.current = false;
@@ -70,7 +72,7 @@ export default function Contact() {
       <form className="contact-form" onSubmit={send} onInput={(event) => {
         event.target.setCustomValidity('');
         if (!pending.current && status !== 'idle') setStatus('idle');
-      }} aria-describedby={emailJsReady ? undefined : 'form-note'}>
+      }}>
         {fields.map(({ name, label, ...props }) => <label key={name} className={`field field-${name}`}>
           <span>{label}</span>
           {name === 'message'
@@ -82,18 +84,18 @@ export default function Contact() {
             {sending ? <LoaderCircle size={17} className="send-spinner" aria-hidden="true" /> : <Mail size={17} aria-hidden="true" />}
             {sending ? 'Sending…' : 'Send Message'}
           </button>
-          {!emailJsReady && <p id="form-note">Opens a draft in your email app.</p>}
         </div>
         <div className="form-feedback" role="status" aria-atomic="true">
           {status === 'success' && <div className="form-notice form-notice-success">
             <CircleCheck size={20} aria-hidden="true" />
             <p><strong>Message sent.</strong> Thanks for reaching out!</p>
           </div>}
-          {status === 'draft' && <p>Your draft is ready. Review and send it in your email app.</p>}
         </div>
-        {status === 'error' && <div className="form-feedback form-notice form-notice-error" role="alert">
+        {(status === 'error' || status === 'unavailable') && <div className="form-feedback form-notice form-notice-error" role="alert">
           <CircleAlert size={20} aria-hidden="true" />
-          <p><strong>Couldn’t send your message.</strong> Your details are still here. Please try again or email <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
+          {status === 'unavailable'
+            ? <p><strong>The contact form is temporarily unavailable.</strong> You can reach me at <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
+            : <p><strong>Couldn’t send your message.</strong> Your details are still here. Please try again or email <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p>}
         </div>}
       </form>
     </Reveal>

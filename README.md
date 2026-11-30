@@ -14,7 +14,7 @@ Edit `src/data/portfolio.js` and put images in `public/`. Set `profile.portrait`
 4. Restart `npm run dev`, open the printed local URL, and submit a short test message from **Contact**. Check that the success message appears, the fields clear, and the email arrives in the template's recipient inbox. If it fails, recheck the three values, the connected email service, and the origin settings. Failed submissions keep the entered text for retry.
 5. For the hosted portfolio, set the same values in the Vite build environment, run a fresh production build, and deploy that build. Existing static assets use the settings from their last build.
 
-The form opens a populated email draft while any dashboard value is missing or still set to its placeholder. See the [EmailJS sendForm documentation](https://www.emailjs.com/docs/sdk/send-form/) for the field-to-template mapping.
+The form sends directly through EmailJS. If configuration is missing, the form displays an unavailable message. If EmailJS rejects a submission, the browser console logs the SDK error with its status and response, when available. See the [EmailJS sendForm documentation](https://www.emailjs.com/docs/sdk/send-form/) for the field-to-template mapping.
 
 The hero art was created with the built-in image generation tool. The optimized versions are `public/hero-art.webp` and `public/hero-art-small.webp`.
 

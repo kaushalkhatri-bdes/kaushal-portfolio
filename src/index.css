@@ -162,7 +162,7 @@ h1, h2, h3, p { margin: 0; }
 .field input::placeholder, .field textarea::placeholder { color: #9693a1; }
 .field-subject, .field-message, .form-actions, .form-feedback { grid-column: 1 / -1; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
-.form-actions p, .form-feedback { color: #b7b3c2; font-size: .875rem; }
+.form-feedback { color: #b7b3c2; font-size: .875rem; }
 .form-feedback:empty { margin-top: -1rem; }
 .form-actions button:disabled { opacity: .72; cursor: wait; transform: none; box-shadow: none; }
 .send-spinner { animation: send-spin .8s linear infinite; }
