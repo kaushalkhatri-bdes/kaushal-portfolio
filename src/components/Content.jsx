@@ -51,7 +51,17 @@ export function Skills() {
 function ProjectPreview({ project }) {
   return <div className={`project-preview preview-${project.theme}`}>
     {project.image
-      ? <img src={project.image} alt={project.imageAlt || `${project.title} project preview`} loading="lazy" decoding="async" width="720" height="460" />
+      ? <>
+        <img
+          src={project.image}
+          alt={project.imageAlt}
+          loading="lazy"
+          decoding="async"
+          width={project.imageWidth}
+          height={project.imageHeight}
+        />
+        <div className="project-preview-title" aria-hidden="true"><span>{project.title}</span></div>
+      </>
       : <><div className="preview-art" aria-hidden="true"><i /><i /><i /><span>{project.title}</span></div><span className="placeholder-label"><ImageIcon size={14} aria-hidden="true" /> Preview placeholder</span></>}
   </div>;
 }
