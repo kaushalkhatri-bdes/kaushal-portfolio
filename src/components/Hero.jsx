@@ -30,6 +30,5 @@ export default function Hero() {
         <span className="art-point"></span>
       </motion.div>
     </div>
-    <div className="shell hero-bottom"><a href="#about"><Mouse size={17} aria-hidden="true" /> Scroll to explore</a><span>UX/UI · Product Design</span></div>
   </section>;
 }

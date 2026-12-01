@@ -96,6 +96,7 @@ export function Journey() {
           <div><h3>Reitzz Clothing</h3><p className="journey-role">Social Media Design Intern</p><p>Worked on creating engaging social media posts and visual content for the brand.</p></div>
         </div>
       </Reveal>
+      
       <Reveal delay={0.1}>
         <section id="education" aria-labelledby="education-title">
           <SectionTitle label="Education" id="education-title">My Education</SectionTitle>
@@ -105,6 +106,14 @@ export function Journey() {
           </div>
         </section>
       </Reveal>
+      <Reveal>
+        <div className="timeline">
+          <BriefcaseBusiness aria-hidden="true" />
+          <div><h3>Nasa Space Hackathon</h3><p className="journey-role">NASA Space Apps Challenge Participant
+</p><p>Participated in a NASA-affiliated global hackathon focused on innovation, teamwork, and technology-driven solutions inspired by real-world space and Earth challenges.</p></div>
+        </div>
+      </Reveal>
+      
     </div>
   </section>;
 }
