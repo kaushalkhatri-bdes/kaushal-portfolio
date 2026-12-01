@@ -8,11 +8,13 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/kaushal-khatri-443814324/',
   behance: 'https://www.behance.net/kaushalkhatri3',
   portrait: null,
+  resume: '/resume/kaushal-khatri-resume.pdf',
   about: "I'm Kaushal Khatri, a UX/UI Designer passionate about creating meaningful, intuitive, and visually engaging digital experiences. I enjoy turning complex problems into simple, user-friendly solutions through research, creativity, and thoughtful design. Currently exploring the world of product design, I'm constantly learning, experimenting, and refining my skills to build digital products that make a difference.",
   degree: 'Bachelor of Design (B.Des)',
   university: 'Sir Padampat Singhania University',
   academicYear: '3rd Year',
   graduation: 2028,
+  school: 'St. Gregorios, Udaipur',
 };
 
 export const projects = [
@@ -20,6 +22,7 @@ export const projects = [
     title: 'EatZo',
     theme: 'eatzo',
     image: '/projects/eatzo.webp',
+    caseStudy: '/case-studies/eatzo-case-study.pdf',
     imageAlt: 'EatZo mobile food app with a filter panel and meal listings',
     imageWidth: 1137,
     imageHeight: 877,
@@ -31,6 +34,7 @@ export const projects = [
     title: 'Forge',
     theme: 'forge',
     image: '/projects/forge.webp',
+    caseStudy: '/case-studies/forge-case-study.pdf',
     imageAlt: 'Forge mobile gaming interface with event, game and tournament screens',
     imageWidth: 1083,
     imageHeight: 847,
@@ -53,6 +57,7 @@ export const projects = [
     title: 'Royal Blue Store',
     theme: 'royal',
     image: '/projects/royal-blue-store.webp',
+    caseStudy: '/case-studies/royal-blue-store-case-study.pdf',
     imageAlt: 'Royal Blue Store footwear case study beside a desktop storefront preview',
     imageWidth: 1050,
     imageHeight: 700,

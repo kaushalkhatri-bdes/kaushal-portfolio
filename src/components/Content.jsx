@@ -1,4 +1,4 @@
-import { BookOpen, BriefcaseBusiness, GraduationCap, ImageIcon, MapPin } from 'lucide-react';
+import { BookOpen, BriefcaseBusiness, FileText, GraduationCap, ImageIcon, MapPin, Rocket } from 'lucide-react';
 import { profile, projects } from '../data/portfolio';
 import { Reveal, SectionTitle } from './Layout';
 
@@ -31,6 +31,10 @@ export function About() {
         <div><MapPin aria-hidden="true" /><span>Location<strong>{profile.location}</strong></span></div>
         <div><GraduationCap aria-hidden="true" /><span>Education<strong>{profile.degree} · {profile.academicYear}</strong></span></div>
       </div>
+      <a className="button button-secondary resume-view" href={profile.resume} target="_blank" rel="noopener noreferrer"
+        aria-label="View Resume (PDF, opens in a new tab)">
+        <FileText size={17} aria-hidden="true" /> View Resume
+      </a>
     </Reveal>
   </section>;
 }
@@ -78,7 +82,12 @@ export function Projects() {
             <h3>{project.title}</h3>
             <p>{project.description || 'Project description coming soon.'}</p>
             {project.tools.length > 0 && <ul className="project-tools" aria-label="Tools used">{project.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>}
-            {project.caseStudy && <a className="case-link" href={project.caseStudy}>View Case Study</a>}
+            {project.caseStudy && (
+              <a className="button button-secondary case-link" href={project.caseStudy} target="_blank" rel="noopener noreferrer"
+                aria-label={`View Case Study for ${project.title} (PDF, opens in a new tab)`}>
+                <FileText size={17} aria-hidden="true" /> View Case Study
+              </a>
+            )}
           </div>
         </article>
       </Reveal>)}
@@ -95,8 +104,16 @@ export function Journey() {
           <BriefcaseBusiness aria-hidden="true" />
           <div><h3>Reitzz Clothing</h3><p className="journey-role">Social Media Design Intern</p><p>Worked on creating engaging social media posts and visual content for the brand.</p></div>
         </div>
+        <div className="timeline" id="nasa-space-apps">
+          <Rocket aria-hidden="true" />
+          <div>
+            <h3>NASA Space Apps Challenge Participant</h3>
+            <p className="journey-role">Achievement</p>
+            <p>Participated in the NASA Space Apps Challenge, a hackathon where innovators collaborate to solve real-world challenges using NASA's open data, technology, and scientific resources. Gained experience in problem-solving, innovation, teamwork, and developing technology-driven solutions.</p>
+          </div>
+        </div>
       </Reveal>
-      
+
       <Reveal delay={0.1}>
         <section id="education" aria-labelledby="education-title">
           <SectionTitle label="Education" id="education-title">My Education</SectionTitle>
@@ -104,16 +121,12 @@ export function Journey() {
             <BookOpen aria-hidden="true" />
             <div><h3>{profile.degree}</h3><p>{profile.university}</p><p>Currently pursuing {profile.academicYear}</p><p className="journey-role">Expected graduation · {profile.graduation}</p></div>
           </div>
+          <div className="education-card" id="schooling">
+            <BookOpen aria-hidden="true" />
+            <div><h3>Schooling</h3><p>{profile.school}</p></div>
+          </div>
         </section>
       </Reveal>
-      <Reveal>
-        <div className="timeline">
-          <BriefcaseBusiness aria-hidden="true" />
-          <div><h3>Nasa Space Hackathon</h3><p className="journey-role">NASA Space Apps Challenge Participant
-</p><p>Participated in a NASA-affiliated global hackathon focused on innovation, teamwork, and technology-driven solutions inspired by real-world space and Earth challenges.</p></div>
-        </div>
-      </Reveal>
-      
     </div>
   </section>;
 }

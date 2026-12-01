@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { MapPin, Mouse, Sparkles } from 'lucide-react';
+import { Download, MapPin, Mouse, Sparkles } from 'lucide-react';
+import { profile } from '../data/portfolio';
 import { Socials } from './Layout';
 
 const rise = {
@@ -19,6 +20,9 @@ export default function Hero() {
         <motion.div className="hero-actions" variants={rise}>
           <a className="button button-primary" href="#projects">Explore My Work</a>
           <a className="button button-secondary" href="#contact">Let's Connect</a>
+          <a className="button button-secondary" href={profile.resume} download>
+            <Download size={17} aria-hidden="true" /> Download Resume
+          </a>
         </motion.div>
         <motion.div variants={rise}><Socials /></motion.div>
       </motion.div>
